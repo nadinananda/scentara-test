@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scentara Usability Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: tiga kolom. Kiri = tugas, demo, daftar layar. Tengah = ponsel. Kanan = status tugas dan hasil. */
+:root{--ink:#133838;--ink2:#4A6A69;--teal:#359FA0;--teal-d:#287778;--mint:#DBF2F1;--mist:#F3FBFA;--line:#D3E8E7;--gold:#E3A93A;--amber:#FBF0C8;--amber-t:#7A5B0A;--danger:#B3472E;--ok:#2E8B57;--white:#fff;color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--mist);color:var(--ink);font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:14px;line-height:1.45}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+h1,h2,h3{margin:0;text-wrap:balance}
+.app{display:grid;grid-template-columns:340px minmax(0,1fr) 320px;height:100%;gap:0}
+.col{overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:18px}
+.col.left{background:var(--white);border-right:1px solid var(--line)}
+.col.right{background:var(--white);border-left:1px solid var(--line)}
+.brand{display:flex;gap:10px;align-items:center}
+.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--teal),var(--teal-d));display:grid;place-items:center;color:#fff;font-weight:800}
+h1{font-size:18px;font-weight:800;line-height:1.2}
+.sub{color:var(--ink2);font-size:12px;margin-top:2px}
+.lead{color:var(--ink2);margin:0}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--teal-d);text-transform:uppercase;margin:0 0 8px}
+.task{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--mist)}
+.task+.task{margin-top:8px}
+.task .n{width:28px;height:28px;border-radius:50%;background:var(--mint);color:var(--teal-d);font-weight:700;display:grid;place-items:center;font-size:12px}
+.task.done .n{background:var(--ok);color:#fff}
+.task.fail .n{background:var(--danger);color:#fff}
+.task b{display:block;font-size:13px}
+.task small{color:var(--ink2);font-size:11px}
+.btn{border:0;border-radius:999px;padding:8px 14px;font-weight:700;background:linear-gradient(135deg,var(--teal),var(--teal-d));color:#fff}
+.btn.ghost{background:#fff;color:var(--teal-d);border:1.5px solid var(--teal)}
+.btn.danger{background:#fff;color:var(--danger);border:1.5px solid var(--danger)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.sm{padding:6px 12px;font-size:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.demo{display:flex;flex-direction:column;gap:10px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;width:100%;text-align:left}
+.switch i{width:36px;height:20px;border-radius:999px;background:#C8D6D5;position:relative;flex:none;transition:background .15s}
+.switch i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch[aria-pressed=true] i{background:var(--teal)}
+.switch[aria-pressed=true] i::after{transform:translateX(16px)}
+.field{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600}
+.field input,.field textarea{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;background:#fff;color:var(--ink)}
+.group h3{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin:10px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600}
+.chip:hover:not(:disabled){border-color:var(--teal);color:var(--teal-d)}
+.chip.on{background:var(--mint);border-color:var(--teal);color:var(--teal-d)}
+.chip:disabled{opacity:.45;cursor:not-allowed}
+.stage{display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;background:radial-gradient(circle at 50% 30%,#E7F6F5,var(--mist) 70%)}
+.phone-box{position:relative}
+.phone{position:absolute;left:0;top:0;transform-origin:0 0;width:410px;padding:10px;border-radius:52px;background:#133838;box-shadow:0 24px 60px rgba(19,56,56,.28)}
+.viewport{position:relative;width:390px;height:977px;border-radius:42px;overflow:hidden;background:var(--mist)}
+.screen{position:absolute;inset:0;overflow:hidden}
+.screen img{display:block;width:390px;height:auto;user-select:none;-webkit-user-drag:none}
+.hs{position:absolute;border:0;background:transparent;padding:0;border-radius:10px}
+.hs.hint{background:rgba(53,159,160,.18);outline:1.5px dashed var(--teal)}
+.dim{position:absolute;inset:0;background:rgba(19,56,56,.5)}
+.sheet{position:absolute;overflow:hidden;background:#fff}
+.sheet img{display:block;width:100%;height:100%}
+.fld{position:absolute;border:0;margin:0;padding:0;background:#fff;font:400 15px/1.3 'Plus Jakarta Sans',system-ui,sans-serif;color:#133838;outline:none;resize:none}
+.fld::placeholder{color:#7C9695}
+.fld:focus{box-shadow:0 0 0 2px rgba(53,159,160,.35);border-radius:6px}
+.cnt{position:absolute;background:#fff;color:#4A6A69;font-size:12px;text-align:right;pointer-events:none}
+.pill2{position:absolute;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;font:700 15px 'Plus Jakarta Sans',sans-serif;border:1.5px solid #D3E8E7;background:#fff;color:#133838;cursor:pointer;padding:0}
+.pill2.on{background:linear-gradient(135deg,#359FA0,#287778);color:#fff;border-color:transparent}
+.cb{position:absolute;width:24px;height:24px;border-radius:7px;border:2px solid #359FA0;background:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+.cb.on{background:#359FA0}
+.toast{position:absolute;left:20px;right:20px;top:64px;background:var(--ink);color:#fff;padding:12px 14px;border-radius:14px;font-weight:600;font-size:13px;z-index:5;display:none}
+.toast.show{display:block}
+.offbar{position:absolute;left:0;right:0;top:0;background:var(--danger);color:#fff;font-size:11px;font-weight:700;text-align:center;padding:4px;z-index:6;display:none}
+.offbar.show{display:block}
+.hud{border:1px solid var(--line);border-radius:16px;padding:14px;background:var(--mist);display:flex;flex-direction:column;gap:10px}
+.hud.active{border-color:var(--teal);background:var(--mint)}
+.scn{margin:0;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:8px}
+.stat{background:#fff;border-radius:12px;padding:8px;text-align:center;border:1px solid var(--line)}
+.stat b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.stat span{font-size:10px;color:var(--ink2);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.bench{font-size:12px;color:var(--ink2);margin:0}
+.res{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.res th,.res td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+.res th{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+.pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:11px;font-weight:700}
+.pill.ok{background:#D9F0E3;color:#1F6B41}
+.pill.no{background:#F6DDD5;color:var(--danger)}
+.modal{position:fixed;inset:0;background:rgba(19,56,56,.5);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.show{display:flex}
+.card{background:#fff;border-radius:20px;padding:20px;max-width:440px;width:100%;max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:14px}
+.card h2{font-size:18px}
+.seq{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.seq button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:10px 0;font-weight:700}
+.seq button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.seqlbl{display:flex;justify-content:space-between;font-size:11px;color:var(--ink2)}
+.metrics{display:flex;flex-wrap:wrap;gap:6px}
+textarea.out{width:100%;height:120px;font:11px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:8px}
+@media (max-width:1100px){.app{grid-template-columns:300px minmax(0,1fr)}.col.right{display:none}.right-inline{display:flex!important}}
+.right-inline{display:none}
+@media (max-width:760px){body{overflow:auto}.app{display:flex;flex-direction:column;height:auto}.col{overflow:visible}.stage{height:760px}.col.right{display:flex}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="col left" id="left">
+    <div class="brand"><div class="logo">S</div><div><h1>Scentara · prototype klikabel</h1><div class="sub">Uji kegunaan, 10 tugas</div></div></div>
+    <p class="lead">Semua tombol di layar bisa diklik. Pilih satu tugas, baca skenarionya, lalu tekan Mulai. Waktu, klik, dan klik meleset dicatat otomatis.</p>
+    <section><p class="eyebrow">Coba alur ini</p><div id="tasks"></div></section>
+    <section class="demo"><p class="eyebrow">Demo</p>
+      <label class="field">Nama peserta<input id="who" placeholder="mis. P1" autocomplete="off"></label>
+      <button class="switch" id="swOff" aria-pressed="false"><span>Simulasi koneksi putus<br><small style="color:var(--ink2)">Simpan dan bayar gagal sampai dimatikan</small></span><i></i></button>
+      <button class="switch" id="swExp" aria-pressed="false"><span>Simulasi pembayaran kedaluwarsa<br><small style="color:var(--ink2)">“Saya sudah bayar” berakhir di layar gagal</small></span><i></i></button>
+      <button class="switch" id="swHint" aria-pressed="false"><span>Tampilkan area yang bisa diklik</span><i></i></button>
+      <div class="row"><button class="btn ghost sm" id="btnReset">Reset prototype</button><button class="btn ghost sm" id="btnResults">Lihat hasil</button></div>
+    </section>
+    <section><p class="eyebrow">Lompat ke layar</p><div id="jump"></div></section>
+    <div class="hud right-inline" id="hudInline"></div>
+  </aside>
+  <main class="stage" id="stage">
+    <div class="phone-box" id="phoneBox">
+      <div class="phone" id="phone"><div class="viewport" id="vp">
+        <div class="offbar" id="offbar">Tidak ada koneksi</div>
+        <div class="toast" id="toast"></div>
+        <div class="screen" id="screen"></div>
+      </div></div>
+    </div>
+  </main>
+  <aside class="col right" id="right">
+    <div class="hud" id="hud"></div>
+    <section><p class="eyebrow">Ringkasan hasil</p><div id="summary"></div></section>
+  </aside>
+</div>
+
+<div class="modal" id="mScn"><div class="card" role="dialog" aria-labelledby="scnT">
+  <p class="eyebrow" id="scnN"></p><h2 id="scnT"></h2><p class="scn" id="scnB"></p><p class="bench" id="scnBench"></p>
+  <div class="row"><button class="btn ghost" id="scnCancel">Batal</button><button class="btn" id="scnGo">Mulai</button></div>
+</div></div>
+
+<div class="modal" id="mSeq"><div class="card" role="dialog" aria-labelledby="seqT">
+  <p class="eyebrow" id="seqN"></p><h2 id="seqT"></h2><div class="metrics" id="seqM"></div>
+  <div><b>Seberapa mudah tugas ini?</b><div class="seq" id="seqBtns" style="margin-top:8px"></div><div class="seqlbl"><span>1 Sangat sulit</span><span>7 Sangat mudah</span></div></div>
+  <label class="field">Catatan (opsional)<textarea id="seqNote" rows="2" placeholder="Apa yang membingungkan?"></textarea></label>
+  <button class="btn" id="seqSave" disabled>Simpan hasil</button>
+</div></div>
+
+<div class="modal" id="mRes"><div class="card" style="max-width:640px" role="dialog" aria-labelledby="resT">
+  <h2 id="resT">Hasil pengujian</h2><div id="resBody"></div>
+  <textarea class="out" id="resOut" readonly aria-label="Data hasil"></textarea>
+  <div class="row"><button class="btn ghost sm" id="resClear">Hapus semua hasil</button><span><button class="btn ghost sm" id="resCsv">Salin CSV</button> <button class="btn sm" id="resJson">Salin JSON</button> <button class="btn ghost sm" id="resClose">Tutup</button></span></div>
+</div></div>
+
+<script>
+/* ---------- Data layar ---------- */
+const SCREENS={
+ home:'Beranda',s02:'Detail Parfum',s03:'Panduan Takaran',s04:'Tambah ke Koleksi',s05:'Ensiklopedia',s06:'Agenda',s07:'Tambah Kegiatan',s08:'Agenda Berhasil',s09:'Profil',
+ s10:'Onboarding 1',s10b:'Onboarding 2',s10c:'Onboarding 3',s11:'Daftar',s11b:'Masuk',s12:'Konteks Ruangan',s13:'Transisi Aroma',s14:'Cuaca',
+ s15:'Koleksi Saya',s16:'Scentara Pro',s17:'Pembayaran',s17b:'Menunggu Pembayaran',s18:'Pro Aktif',s19:'Kelola Langganan',s20:'Rotasi Koleksi',s21:'Riwayat Rekomendasi',s22:'Fitur Pro Terkunci',
+ s23:'Personalisasi 1',s24:'Personalisasi 2',s25:'Personalisasi 3',s26:'Lupa Kata Sandi',s27:'Izin Lokasi',s28:'Pembayaran Berhasil',s29:'Pembayaran Gagal',s30:'Preferensi Aroma',s31:'Ensiklopedia Kosong',s32:'Konfirmasi Keluar',s33:'Edit Profil',s34:'Pengaturan'};
+const OVERLAYS={s32:{w:390,h:360,mode:'sheet'},n_bergamot:{w:364,h:363},n_pear:{w:364,h:363},n_green:{w:364,h:363},n_peony:{w:364,h:363},n_jasmine:{w:364,h:363},n_musk:{w:364,h:363}};
+const RAW=`home|20,216,262,26,n,s14;20,274,350,226,n,s02;260,474,89,16,n,s02;299,532,71,16,n,s06;255,772,100,32,n,s04;117,882,58,48,n,s15;215,882,58,48,n,s06;312,882,58,48,n,s09
+s02|20,49,40,40,b,;40,309,310,48,n,s03;35,560,166,48,s,D_base;61,512,113,60,s,D_middle;188,481,118,38,o,n_bergamot;220,531,86,38,o,n_pear;240,581,96,38,o,n_green;20,893,350,56,n,s04;21,819,109,42,o,n_peony;138,819,121,42,o,n_jasmine;267,819,103,42,o,n_musk
+s03|20,56,40,40,b,
+s04|20,56,40,40,b,;330,56,40,40,n,s05;20,893,350,56,n,s05
+s05|20,880,58,48,n,home;117,880,58,48,n,s15;215,880,58,48,n,s06;312,880,58,48,n,s09;20,121,350,44,n,s31;34,263,84,84,n,s02;72,372,76,20,n,s02;228,372,118,20,n,s04;34,431,84,84,n,s02;72,540,76,20,n,s02;228,540,118,20,n,s04;34,599,84,84,n,s02;72,708,76,20,n,s02;228,708,118,20,n,s04
+s06|90,596,210,48,n,s07;20,700,350,118,n,s13;20,880,58,48,n,home;117,880,58,48,n,s15;312,880,58,48,n,s09
+s07|20,56,40,40,b,;330,56,40,40,n,s08;20,484,352,52,n,s12;20,893,350,56,n,s08
+s08|340,74,16,16,n,s06;90,704,210,48,n,s07;20,880,58,48,n,home;117,880,58,48,n,s15;215,880,58,48,n,s06;312,880,58,48,n,s09
+s09|330,56,40,40,n,s34;218,184,34,34,n,s33;20,358,109,96,n,s15;141,358,109,96,n,s15;261,358,109,96,n,s15;20,474,350,236,n,s30;275,495,83,16,n,s05;293,736,78,16,n,s21;20,770,351,76,n,s02;20,880,58,48,n,home;117,880,58,48,n,s15;215,880,58,48,n,s06;20,64,61,32,n,s16
+s10|20,700,350,56,n,s10b;0,776,390,20,n,s11b;325,62,46,20,n,s11
+s10b|20,700,350,56,n,s10c;0,776,390,20,n,s11b;325,62,46,20,n,s11
+s10c|20,700,350,56,n,s11;0,776,390,20,n,s11b
+s11|20,56,40,40,b,;20,656,350,56,n,s23;20,732,352,20,n,s11b
+s11b|20,56,40,40,b,;20,426,350,56,n,home;0,620,390,20,n,s11;247,382,114,20,n,s26;20,544,350,52,n,home
+s12|20,56,40,40,b,;20,893,350,56,b,
+s13|20,56,40,40,b,;20,893,350,56,n,s03
+s14|20,56,40,40,b,;20,800,350,52,n,s02
+s15|326,56,44,44,n,s05;20,184,350,104,n,s02;20,302,350,104,n,s02;20,420,350,104,n,s02;20,538,350,104,n,s02;20,664,350,48,n,s05;20,880,58,48,n,home;117,880,58,48,n,s05;215,880,58,48,n,s06;312,880,58,48,n,s09;20,738,350,72,n,s22
+s16|20,56,40,40,b,;20,863,350,56,n,s17;0,931,390,20,b,
+s17|20,56,40,40,b,;20,893,350,56,n,s17b
+s17b|20,841,350,56,n,s28;20,913,350,48,b,;20,56,40,40,b,;94,136,203,36,n,s29;20,788,350,20,n,s16
+s18|20,716,350,56,n,home;0,792,390,20,n,s19
+s19|20,56,40,40,b,;20,416,350,72,n,s20;20,500,350,72,n,s21
+s20|20,56,40,40,b,;20,893,350,56,b,
+s21|20,56,40,40,b,;20,270,350,70,n,s02;20,366,350,70,n,s02;20,462,350,70,n,s02;20,558,350,70,n,s02;20,654,350,70,n,s02
+s22|20,56,40,40,b,;20,833,350,56,n,s16;0,907,390,20,b,
+s23|20,893,350,56,n,s24;20,56,40,40,b,;324,66,45,20,n,home
+s24|20,893,350,56,n,s25;20,56,40,40,b,;324,66,45,20,n,home
+s25|20,893,350,56,n,s27;20,56,40,40,b,
+s26|20,893,350,56,n,s11b;20,56,40,40,b,
+s27|20,841,350,56,n,home;20,913,350,48,n,home
+s28|20,893,350,56,n,s18
+s29|20,841,350,56,n,s17;20,913,350,48,n,home
+s30|20,893,350,56,b,;20,56,40,40,b,
+s31|20,878,58,48,n,home;117,878,58,48,n,s15;215,878,58,48,n,s06;312,878,58,48,n,s09;105,559,181,55,n,s05
+s32|20,246,350,56,n,s11b;20,318,350,48,c,
+s33|20,893,350,56,b,;20,56,40,40,b,
+s34|20,56,40,40,b,;36,152,318,56,n,s33;36,209,318,56,n,s30;36,266,318,56,n,s33;36,669,318,56,o,s32
+n_bergamot|24,207,70,132,n,s02;106,207,70,116,n,s02;188,207,70,132,n,s02;270,207,70,132,n,s02;306,23,34,34,c,
+n_pear|24,207,70,116,n,s02;106,207,70,132,n,s02;188,207,70,132,n,s02;270,207,70,116,n,s02;306,23,34,34,c,
+n_green|24,207,70,132,n,s02;106,207,70,116,n,s02;188,207,70,132,n,s02;270,207,70,132,n,s02;306,23,34,34,c,
+n_peony|24,207,70,116,n,s02;106,207,70,132,n,s02;188,207,70,132,n,s02;270,207,70,132,n,s02;306,23,34,34,c,
+n_jasmine|24,207,70,132,n,s02;106,207,70,116,n,s02;188,207,70,132,n,s02;270,207,70,132,n,s02;306,23,34,34,c,
+n_musk|24,207,70,132,n,s02;106,207,70,132,n,s02;188,207,70,132,n,s02;270,207,70,116,n,s02;306,23,34,34,c,`;
+const HS={};
+RAW.split('\n').forEach(l=>{const [k,v]=l.split('|');HS[k]=v.split(';').map(s=>{const p=s.split(',');return{x:+p[0],y:+p[1],w:+p[2],h:+p[3],t:p[4],d:p[5]}});});
+/* Piramida aroma: tiga keadaan layar Detail */
+const common=HS.s02.filter(h=>!/^D_|^n_(bergamot|pear|green)$/.test(h.d));
+HS['s02@top']=HS.s02;
+HS['s02@middle']=[...common,{x:88,y:464,w:60,h:54,t:'s',d:'D_top'},{x:35,y:562,w:166,h:46,t:'s',d:'D_base'},{x:191,y:483,w:99,h:38,t:'o',d:'n_peony'},{x:220,y:534,w:99,h:38,t:'o',d:'n_jasmine'}];
+HS['s02@base']=[...common,{x:88,y:464,w:60,h:54,t:'s',d:'D_top'},{x:61,y:512,w:113,h:50,t:'s',d:'D_middle'},{x:201,y:483,w:93,h:38,t:'o',d:'n_musk'}];
+/* Isian form: x,y,w,h = kotak isian, tx = awal teks, multi = textarea */
+const FIELDS={
+ s11:[{id:'nama',x:20,y:240,w:352,h:52,tx:66,ph:'Nama lengkap'},{id:'email',x:20,y:336,w:352,h:52,tx:66,ph:'nama@ui.ac.id',type:'email'},{id:'sandi',x:20,y:432,w:352,h:52,tx:66,ph:'Minimal 8 karakter',type:'password'}],
+ s11b:[{id:'email',x:20,y:232,w:352,h:52,tx:66,ph:'nama@ui.ac.id',type:'email'},{id:'sandi',x:20,y:320,w:352,h:52,tx:66,ph:'Masukkan kata sandi',type:'password'}],
+ s26:[{id:'email',x:20,y:472,w:352,h:52,tx:66,ph:'nama@ui.ac.id',type:'email'}],
+ s33:[{id:'nama',x:20,y:320,w:352,h:52,tx:36,ph:'Nama',def:'Rachel'},{id:'email',x:20,y:424,w:352,h:52,tx:36,ph:'Email UI',def:'rachel@ui.ac.id',type:'email'}],
+ s07:[{id:'jenis',x:20,y:285,w:352,h:50,tx:36,ph:'Nama kegiatan',def:'Olahraga sore'},{id:'lokasi',x:20,y:585,w:352,h:50,tx:66,ph:'Lokasi',def:'Lapangan Kampus'},{id:'catatan',x:20,y:685,w:352,h:127,tx:36,ph:'Catatan',def:'Outdoor sore hari',multi:1,max:100}],
+ s04:[{id:'catatan',x:20,y:632,w:350,h:128,tx:36,ph:'Catatan',def:'Cocok untuk kampus / daily use',multi:1,max:200}],
+ s05:[{id:'cari',x:20,y:121,w:350,h:44,tx:64,ph:'Cari parfum, brand, notes...',search:1}],
+ s31:[{id:'cari',x:20,y:112,w:350,h:52,tx:64,ph:'Cari parfum, brand, notes...',def:'Vanilla Tahiti 200',search:1,right:44}]
+};
+const KNOWN=['citrus','luna','oak','bloom','whisper','floral','woody','fresh','sweet','warm','coco','chanel','lemon','bergamot','peony','sandalwood','aqua','rose','velvet','musk','green'];
+const emailOk=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v||'');
+const GUARD=[
+ {s:'s11',d:'s23',fn:v=>!(v.nama||'').trim()?'Isi nama lengkap dulu':!emailOk(v.email)?'Email belum valid. Contoh: nama@ui.ac.id':(v.sandi||'').length<8?'Kata sandi minimal 8 karakter':!S.agree?'Setujui Syarat & Ketentuan dulu':null},
+ {s:'s11b',d:'home',y:426,fn:v=>!emailOk(v.email)?'Email belum valid. Contoh: nama@ui.ac.id':!(v.sandi||'').length?'Isi kata sandi dulu':null},
+ {s:'s26',d:'s11b',fn:v=>!emailOk(v.email)?'Email belum valid. Contoh: nama@ui.ac.id':null},
+ {s:'s07',d:'s08',fn:v=>!(('jenis' in v?v.jenis:'Olahraga sore')).trim()?'Isi nama kegiatan dulu':null}
+];
+/* Transisi yang butuh koneksi */
+const NET=new Set(['s04>s05','s07>s08','s17>s17b','s17b>s28','s11b>home','s11>s23','s26>s11b']);
+
+/* ---------- Tugas dan benchmark ---------- */
+const TASKS=[
+ {id:'t1',title:'Daftar dan personalisasi',start:'s10',scn:'Kamu baru mengunduh Scentara. Buat akun baru dengan datamu sendiri (kata sandi minimal 8 karakter), isi personalisasi, lalu sampai di Beranda.',goal:{reach:'home',req:['s11','s23','s24','s25']},min:11,sec:120},
+ {id:'t2',title:'Masuk ke akun lama',start:'s10',scn:'Kamu sudah punya akun Scentara (email rachel@ui.ac.id, kata sandi bebas). Masuk sampai Beranda.',goal:{reach:'home',req:['s11b']},min:4,sec:40},
+ {id:'t3',title:'Pulihkan kata sandi',start:'s11b',scn:'Kamu lupa kata sandi. Isi email rachel@ui.ac.id, minta tautan reset, lalu kembali ke halaman Masuk.',goal:{reach:'s11b',req:['s26']},min:3,sec:40},
+ {id:'t4',title:'Lihat panduan semprot',start:'home',scn:'Kamu akan memakai parfum rekomendasi hari ini. Cari tahu berapa semprotan dan di titik mana.',goal:{reach:'s03'},min:2,sec:20},
+ {id:'t5',title:'Cari tahu catatan aroma Peony',start:'home',scn:'Buka detail parfum hari ini, lalu cari tahu seperti apa aroma Peony.',goal:{overlay:'n_peony'},min:2,sec:20},
+ {id:'t6',title:'Tambah parfum ke koleksi',start:'home',scn:'Kamu baru membeli parfum hari ini. Simpan ke koleksimu sebagai Decant 10 mL.',goal:{reach:'s05',req:['s04']},min:3,sec:35},
+ {id:'t7',title:'Tambah kegiatan di Agenda',start:'home',scn:'Besok sore kamu ada olahraga. Tambahkan kegiatan itu ke Agenda.',goal:{reach:'s08'},min:3,sec:45},
+ {id:'t8',title:'Berlangganan Scentara Pro',start:'home',scn:'Kamu ingin rotasi koleksi otomatis. Berlangganan Pro dengan QRIS sampai Pro aktif.',goal:{reach:'s18',req:['s28']},min:7,sec:70},
+ {id:'t9',title:'Ubah preferensi aroma',start:'home',scn:'Kamu mulai suka aroma Woody. Ubah preferensi aromamu dan simpan.',goal:{reach:'s09',req:['s30']},min:3,sec:35},
+ {id:'t10',title:'Keluar dari akun',start:'home',scn:'Kamu meminjamkan ponsel ke teman. Keluar dari akunmu.',goal:{reach:'s11b',req:['s32']},min:4,sec:30}
+];
+const SEQ_KEY='scentara_ut_results_v1';
+
+/* ---------- State ---------- */
+const S={screen:'s10',state:'top',overlay:null,hist:[],offline:false,expire:false,hint:false,
+  task:null,t0:0,clicks:0,miss:0,err:0,vals:{},campus:'Depok',agree:true,visited:new Set(),path:[],timer:null,pending:null};
+let RESULTS=[];try{RESULTS=JSON.parse(localStorage.getItem(SEQ_KEY)||'[]')}catch(e){RESULTS=[]}
+function persist(){try{localStorage.setItem(SEQ_KEY,JSON.stringify(RESULTS))}catch(e){}}
+const $=id=>document.getElementById(id);
+const imgOf=()=>S.screen==='s02'?'img/s02_'+S.state+'.webp':'img/'+S.screen+'.webp';
+const hsKey=()=>S.screen==='s02'?'s02@'+S.state:S.screen;
+const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+
+/* ---------- Render ponsel ---------- */
+function render(){
+  const sc=$('screen');sc.innerHTML='';
+  const wrap=document.createElement('div');wrap.style.cssText='position:absolute;inset:0;background:linear-gradient(#E3F4F3,#F3FBFA)';
+  const im=new Image();im.src=imgOf();im.alt=SCREENS[S.screen];im.draggable=false;
+  const box=document.createElement('div');box.style.cssText='position:relative;width:390px';
+  box.appendChild(im);
+  if(!S.overlay){(HS[hsKey()]||[]).filter(h=>!(S.screen==='s05'&&h.y===121)).sort((a,b)=>b.w*b.h-a.w*a.h).forEach(h=>box.appendChild(mkHs(h,0,0)));
+    renderFields(box);}
+  wrap.appendChild(box);sc.appendChild(wrap);
+  if(S.overlay){
+    const o=OVERLAYS[S.overlay];
+    const dim=document.createElement('div');dim.className='dim';dim.addEventListener('click',e=>{e.stopPropagation();click(true);S.overlay=null;visit();render();});
+    sc.appendChild(dim);
+    const sh=document.createElement('div');sh.className='sheet';
+    const left=(390-o.w)/2;
+    if(o.mode==='sheet'){sh.style.cssText+=`left:0;bottom:0;width:390px;height:${o.h}px;border-radius:28px 28px 0 0`;}
+    else{sh.style.cssText+=`left:${left}px;bottom:14px;width:${o.w}px;height:${o.h}px;border-radius:28px`;}
+    const oi=new Image();oi.src='img/'+S.overlay+'.webp';oi.alt=S.overlay;oi.draggable=false;sh.appendChild(oi);
+    (HS[S.overlay]||[]).slice().sort((a,b)=>b.w*b.h-a.w*a.h).forEach(h=>sh.appendChild(mkHs(h,0,0)));
+    sc.appendChild(sh);
+  }
+}
+function renderFields(box){
+  const list=FIELDS[S.screen]||[];const v=S.vals[S.screen]=S.vals[S.screen]||{};
+  list.forEach(f=>{
+    if(!(f.id in v))v[f.id]=f.def||'';
+    const el=document.createElement(f.multi?'textarea':'input');el.className='fld';
+    if(!f.multi)el.type=f.type||'text';
+    el.placeholder=f.ph;el.value=v[f.id];el.autocomplete='off';el.setAttribute('aria-label',f.ph);
+    const r=f.right||14;
+    if(f.multi){el.style.cssText=`left:${f.x+12}px;top:${f.y+10}px;width:${f.w-24}px;height:${f.h-40}px`;}
+    else{el.style.cssText=`left:${f.tx-2}px;top:${f.y+8}px;width:${f.x+f.w-r-f.tx+2}px;height:${f.h-16}px`;}
+    let cnt=null;
+    if(f.multi){cnt=document.createElement('div');cnt.className='cnt';cnt.style.cssText=`left:${f.x+f.w-100}px;top:${f.y+f.h-30}px;width:84px;height:18px`;cnt.textContent=v[f.id].length+'/'+f.max;el.maxLength=f.max;}
+    el.addEventListener('click',e=>e.stopPropagation());
+    el.addEventListener('focus',()=>{if(S.task&&S.t0)click(true);});
+    el.addEventListener('input',()=>{v[f.id]=el.value;if(cnt)cnt.textContent=el.value.length+'/'+f.max;});
+    el.addEventListener('keydown',e=>{if(e.key==='Enter'&&f.search){e.preventDefault();doSearch(el.value);}});
+    box.appendChild(el);if(cnt)box.appendChild(cnt);
+  });
+  if(S.screen==='s11'){
+    ['Depok','Jakarta'].forEach((c,i)=>{const b=document.createElement('button');b.className='pill2'+(S.campus===c?' on':'');
+      b.style.cssText=`left:${i?202:20}px;top:526px;width:${i?170:170}px;height:50px`;
+      b.innerHTML='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>'+c;
+      b.addEventListener('click',e=>{e.stopPropagation();click(true);S.campus=c;render();});box.appendChild(b);});
+    const cb=document.createElement('button');cb.className='cb'+(S.agree?' on':'');cb.style.cssText='left:19px;top:594px';cb.setAttribute('aria-label','Setuju Syarat dan Ketentuan');
+    cb.innerHTML=S.agree?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5"><path d="M5 12l5 5 9-10"/></svg>':'';
+    cb.addEventListener('click',e=>{e.stopPropagation();click(true);S.agree=!S.agree;render();});box.appendChild(cb);
+  }
+}
+function doSearch(q){
+  q=q.trim().toLowerCase();if(!q)return;
+  const hit=KNOWN.some(k=>q.includes(k)||k.includes(q));
+  click(true);
+  if(S.screen==='s05'&&!hit){S.hist.push({s:'s05',st:'top'});S.screen='s31';render();visit();}
+  else if(S.screen==='s31'&&hit){S.hist.push({s:'s31',st:'top'});S.screen='s05';render();visit();}
+  else toast(hit?'Hasil pencarian ditampilkan':'Parfum tidak ditemukan');
+}
+function mkHs(h){
+  const b=document.createElement('button');b.className='hs'+(S.hint?' hint':'');
+  b.style.cssText=`left:${h.x}px;top:${h.y}px;width:${h.w}px;height:${h.h}px`;
+  b.setAttribute('aria-label',h.d||(h.t==='b'?'Kembali':'Tutup'));
+  b.addEventListener('click',e=>{e.stopPropagation();act(h);});
+  return b;
+}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2200);}
+function click(hit){if(S.task){S.clicks++;if(!hit)S.miss++;hud();}}
+
+/* ---------- Aksi ---------- */
+function act(h){
+  if(S.task&&!S.t0){return;}
+  let hit=true;
+  if(h.t==='s'){click(true);S.state=h.d.replace('D_','');render();return;}
+  if(h.t==='c'){click(true);S.overlay=null;visit();render();return;}
+  if(h.t==='b'){click(true);if(S.overlay){S.overlay=null;}else if(S.hist.length){const p=S.hist.pop();S.screen=p.s;S.state=p.st;}else{toast('Tidak ada layar sebelumnya');}visit();render();return;}
+  const g=GUARD.find(g=>g.s===S.screen&&g.d===h.d&&(g.y==null||g.y===h.y)&&!S.overlay);
+  if(g){const m=g.fn(S.vals[S.screen]||{});if(m){click(true);if(S.task&&S.t0){S.err++;hud();}toast(m);return;}}
+  const net=S.screen+'>'+h.d;
+  if(S.offline&&NET.has(net)&&!S.overlay){click(true);toast('Tidak ada koneksi. Coba lagi setelah tersambung.');if(S.task)S.miss++,hud();return;}
+  click(true);
+  if(h.t==='o'){S.overlay=h.d;visit();render();return;}
+  let dest=h.d;
+  if(S.expire&&net==='s17b>s28')dest='s29';
+  S.hist.push({s:S.screen,st:S.state});
+  S.overlay=null;S.screen=dest;S.state='top';
+  visit();render();
+}
+function visit(){
+  if(!S.task||!S.t0)return;
+  S.visited.add(S.screen);if(S.overlay)S.visited.add(S.overlay);
+  const last=S.path[S.path.length-1];const cur=S.overlay||S.screen;if(last!==cur)S.path.push(cur);
+  const g=S.task.goal;
+  const okReach=g.reach?S.screen===g.reach&&!S.overlay:true;
+  const okOv=g.overlay?S.overlay===g.overlay:true;
+  const okReq=(g.req||[]).every(r=>S.visited.has(r));
+  if(okReach&&okOv&&okReq)finish(true);
+}
+document.addEventListener('DOMContentLoaded',()=>{});
+$('screen').addEventListener('click',()=>{if(S.task&&S.t0)click(false);});
+
+/* ---------- Tugas ---------- */
+function renderTasks(){
+  const el=$('tasks');el.innerHTML='';
+  TASKS.forEach((t,i)=>{
+    const r=RESULTS.filter(x=>x.task===t.id).slice(-1)[0];
+    const d=document.createElement('div');d.className='task'+(r?(r.success?' done':' fail'):'');
+    d.innerHTML=`<div class="n">${r?(r.success?'✓':'×'):i+1}</div><div><b>${t.title}</b><small>Target ≤ ${t.min} klik · ${t.sec} dtk</small></div>`;
+    const b=document.createElement('button');b.className='btn ghost sm';b.textContent=r?'ulang':'mulai';b.disabled=!!S.task;b.addEventListener('click',()=>openScn(t,i));
+    d.appendChild(b);el.appendChild(d);
+  });
+}
+function renderJump(){
+  const G=[['Mulai',['s10','s10b','s10c','s11','s11b','s26']],['Personalisasi',['s23','s24','s25','s27']],['Beranda',['home','s14','s12','s13','s02','s03']],['Koleksi',['s15','s05','s31','s04']],['Agenda',['s06','s07','s08']],['Profil',['s09','s33','s34','s30',['s34','s32','Keluar (sheet)']]],['Pro dan pembayaran',['s16','s17','s17b','s28','s29','s18','s19','s20','s21','s22']]];
+  const el=$('jump');el.innerHTML='';
+  G.forEach(([g,ks])=>{
+    const d=document.createElement('div');d.className='group';d.innerHTML=`<h3>${g}</h3>`;const c=document.createElement('div');c.className='chips';
+    ks.forEach(k=>{const key=Array.isArray(k)?k[0]:k;const ov=Array.isArray(k)?k[1]:null;const lbl=Array.isArray(k)?k[2]:SCREENS[k];
+      const b=document.createElement('button');b.className='chip'+((S.screen===key&&S.overlay===ov&&(ov||!S.overlay))?' on':'');b.textContent=lbl;b.disabled=!!S.task;
+      b.addEventListener('click',()=>{S.screen=key;S.state='top';S.overlay=ov;S.hist=[];render();renderJump();});c.appendChild(b);});
+    d.appendChild(c);el.appendChild(d);
+  });
+}
+function openScn(t,i){
+  S.pending=t;$('scnN').textContent='Tugas '+(i+1)+' dari '+TASKS.length;$('scnT').textContent=t.title;$('scnB').textContent=t.scn;
+  $('scnBench').textContent=`Benchmark: maksimal ${t.min} klik, selesai dalam ${t.sec} detik, tidak lebih dari 2 klik meleset.`;
+  $('mScn').classList.add('show');
+}
+$('scnCancel').onclick=()=>$('mScn').classList.remove('show');
+$('scnGo').onclick=()=>{
+  const t=S.pending;$('mScn').classList.remove('show');
+  S.hist=[];S.screen=t.start;S.state='top';S.overlay=null;
+  S.vals={};S.campus='Depok';S.agree=true;S.task=t;S.clicks=0;S.miss=0;S.err=0;S.visited=new Set([t.start]);S.path=[t.start];S.t0=Date.now();
+  clearInterval(S.timer);S.timer=setInterval(hud,200);
+  render();renderTasks();renderJump();hud();
+};
+function finish(success){
+  if(!S.task)return;
+  clearInterval(S.timer);
+  const ms=Date.now()-S.t0;
+  S.last={task:S.task.id,title:S.task.title,success,ms,clicks:S.clicks,miss:S.miss,err:S.err,min:S.task.min,sec:S.task.sec,path:S.path.slice()};
+  S.task=null;S.t0=0;
+  openSeq();renderTasks();renderJump();hud();
+}
+let seqVal=0;
+function openSeq(){
+  const r=S.last;seqVal=0;$('seqSave').disabled=true;$('seqNote').value='';
+  const idx=TASKS.findIndex(t=>t.id===r.task);
+  $('seqN').textContent='Tugas '+(idx+1)+(r.success?' selesai':' dihentikan');$('seqT').textContent=r.title;
+  $('seqM').innerHTML=metricPills(r);
+  const b=$('seqBtns');b.innerHTML='';
+  for(let i=1;i<=7;i++){const x=document.createElement('button');x.textContent=i;x.onclick=()=>{seqVal=i;[...b.children].forEach((c,j)=>c.classList.toggle('on',j+1===i));$('seqSave').disabled=false;};b.appendChild(x);}
+  $('mSeq').classList.add('show');
+}
+function metricPills(r){
+  const okT=r.success&&r.ms/1000<=r.sec,okC=r.success&&r.clicks<=Math.ceil(r.min*1.5),okM=r.miss<=2;
+  const p=(ok,t)=>`<span class="pill ${ok?'ok':'no'}">${t}</span>`;
+  return p(r.success,r.success?'Berhasil':'Tidak berhasil')+p(okT,'Waktu '+fmt(r.ms)+' / target '+r.sec+' dtk')+p(okC,r.clicks+' klik / target '+r.min)+p(okM,r.miss+' meleset')+(r.err?p(false,r.err+' error isian'):'');
+}
+$('seqSave').onclick=()=>{
+  const r=S.last;r.seq=seqVal;r.note=$('seqNote').value.trim();r.who=$('who').value.trim()||'anon';r.at=new Date().toISOString();
+  RESULTS.push(r);persist();$('mSeq').classList.remove('show');
+  renderTasks();hud();renderSummary();
+};
+function giveUp(){finish(false);}
+function hud(){
+  const html=S.task?`<p class="eyebrow">Sedang berjalan</p><b>${S.task.title}</b><p class="scn">${S.task.scn}</p>
+   <div class="stats"><div class="stat"><b>${fmt(Date.now()-S.t0)}</b><span>Waktu</span></div><div class="stat"><b>${S.clicks}</b><span>Klik</span></div><div class="stat"><b>${S.miss}</b><span>Meleset</span></div><div class="stat"><b>${S.err}</b><span>Error</span></div></div>
+   <p class="bench">Target: ≤ ${S.task.min} klik · ${S.task.sec} dtk</p>
+   <div class="row"><button class="btn danger sm" data-a="giveup">Menyerah</button><button class="btn ghost sm" data-a="restart">Ulangi dari awal</button></div>`
+   :`<p class="eyebrow">Status</p><b>Pilih tugas untuk mulai</b><p class="bench">Prototype bisa dijelajahi bebas sebelum tugas dimulai. Tekan “mulai” pada salah satu tugas di kiri.</p>`;
+  ['hud','hudInline'].forEach(id=>{const e=$(id);e.className=(id==='hudInline'?'hud right-inline':'hud')+(S.task?' active':'');e.innerHTML=html;});
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-a]');if(!a)return;
+  if(a.dataset.a==='giveup')giveUp();
+  if(a.dataset.a==='restart'&&S.task){const t=S.task;S.hist=[];S.screen=t.start;S.state='top';S.overlay=null;S.vals={};S.campus='Depok';S.agree=true;S.clicks=0;S.miss=0;S.err=0;S.visited=new Set([t.start]);S.path=[t.start];S.t0=Date.now();render();hud();}
+});
+function renderSummary(){
+  const done=RESULTS.length;
+  if(!done){$('summary').innerHTML='<p class="bench">Belum ada hasil tersimpan.</p>';return;}
+  const ok=RESULTS.filter(r=>r.success).length;
+  const seq=RESULTS.filter(r=>r.seq);const avg=seq.length?(seq.reduce((a,r)=>a+r.seq,0)/seq.length).toFixed(1):'-';
+  $('summary').innerHTML=`<div class="stats"><div class="stat"><b>${done}</b><span>Percobaan</span></div><div class="stat"><b>${Math.round(ok/done*100)}%</b><span>Berhasil</span></div><div class="stat"><b>${avg}</b><span>SEQ rata-rata</span></div></div><p class="bench" style="margin-top:8px">Buka “Lihat hasil” untuk tabel lengkap dan ekspor.</p>`;
+}
+/* ---------- Hasil dan ekspor ---------- */
+function openRes(){
+  const rows=RESULTS.map(r=>`<tr><td>${r.who}</td><td>${r.title}</td><td><span class="pill ${r.success?'ok':'no'}">${r.success?'Ya':'Tidak'}</span></td><td>${fmt(r.ms)}</td><td>${r.clicks}/${r.min}</td><td>${r.miss}</td><td>${r.seq||'-'}</td></tr>`).join('');
+  $('resBody').innerHTML=RESULTS.length?`<div style="overflow-x:auto"><table class="res"><thead><tr><th>Peserta</th><th>Tugas</th><th>Berhasil</th><th>Waktu</th><th>Klik/target</th><th>Meleset</th><th>SEQ</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="bench">Belum ada hasil.</p>';
+  $('resOut').value=JSON.stringify(RESULTS,null,1);$('mRes').classList.add('show');
+}
+function csv(){const h=['peserta','tugas','berhasil','waktu_detik','klik','klik_target','meleset','error_isian','seq','catatan','jalur','waktu_catat'];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  return [h.join(',')].concat(RESULTS.map(r=>[r.who,r.title,r.success?1:0,(r.ms/1000).toFixed(1),r.clicks,r.min,r.miss,r.err||0,r.seq,r.note,r.path.join('>'),r.at].map(q).join(','))).join('\n');}
+async function copy(text){try{await navigator.clipboard.writeText(text);toast2('Tersalin');}catch(e){$('resOut').value=text;$('resOut').select();toast2('Pilih teks lalu salin manual');}}
+function toast2(m){const o=$('resT');const old='Hasil pengujian';o.textContent=m;setTimeout(()=>o.textContent=old,1500);}
+$('btnResults').onclick=openRes;$('resClose').onclick=()=>$('mRes').classList.remove('show');
+$('resJson').onclick=()=>copy(JSON.stringify(RESULTS,null,1));$('resCsv').onclick=()=>{const t=csv();$('resOut').value=t;copy(t);};
+$('resClear').onclick=()=>{RESULTS=[];persist();renderTasks();renderSummary();openRes();};
+
+/* ---------- Kontrol demo ---------- */
+function sw(id,key,fn){$(id).onclick=()=>{S[key]=!S[key];$(id).setAttribute('aria-pressed',S[key]);fn&&fn();};}
+sw('swOff','offline',()=>$('offbar').classList.toggle('show',S.offline));
+sw('swExp','expire');
+sw('swHint','hint',render);
+$('btnReset').onclick=()=>{clearInterval(S.timer);Object.assign(S,{screen:'s10',state:'top',overlay:null,hist:[],task:null,t0:0,clicks:0,miss:0,err:0,vals:{},campus:'Depok',agree:true,visited:new Set(),path:[]});render();renderTasks();renderJump();hud();};
+
+/* ---------- Skala ponsel ---------- */
+function fit(){
+  const st=$('stage');const W=st.clientWidth-24,H=st.clientHeight-24;
+  const k=Math.min(1,W/410,H/997);const box=$('phoneBox');
+  $('phone').style.transform=`scale(${k})`;box.style.width=410*k+'px';box.style.height=997*k+'px';
+}
+addEventListener('resize',fit);
+$('btnReset').click();fit();renderSummary();
+</script>
+</body>
+</html>
