@@ -151,7 +151,7 @@ textarea.out{width:100%;height:120px;font:11px/1.4 ui-monospace,monospace;border
 <div class="modal" id="mRes"><div class="card" style="max-width:640px" role="dialog" aria-labelledby="resT">
   <h2 id="resT">Hasil pengujian</h2><div id="resBody"></div>
   <textarea class="out" id="resOut" readonly aria-label="Data hasil"></textarea>
-  <div class="row"><button class="btn ghost sm" id="resClear">Hapus semua hasil</button><span><button class="btn ghost sm" id="resCsv">Salin CSV</button> <button class="btn sm" id="resJson">Salin JSON</button> <button class="btn ghost sm" id="resClose">Tutup</button></span></div>
+  <div class="row"><button class="btn ghost sm" id="resClear">Hapus semua hasil</button><span><button class="btn ghost sm" id="resCsv">Salin CSV</button> <button class="btn sm" id="resTsv">Salin untuk Sheets</button> <button class="btn ghost sm" id="resJson">Salin JSON</button> <button class="btn ghost sm" id="resClose">Tutup</button></span></div>
 </div></div>
 
 <script>
@@ -450,12 +450,15 @@ function openRes(){
   $('resBody').innerHTML=RESULTS.length?`<div style="overflow-x:auto"><table class="res"><thead><tr><th>Peserta</th><th>Tugas</th><th>Berhasil</th><th>Waktu</th><th>Klik/target</th><th>Meleset</th><th>SEQ</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<p class="bench">Belum ada hasil.</p>';
   $('resOut').value=JSON.stringify(RESULTS,null,1);$('mRes').classList.add('show');
 }
+function tsv(){const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  return RESULTS.map(r=>[q(r.who),q(r.title),r.success?1:0,(r.ms/1000).toFixed(1),r.clicks,r.min,r.miss,r.err||0,r.seq??'',q(r.note),q(r.path.join('>')),q(r.at)].join('\t')).join('\n');}
 function csv(){const h=['peserta','tugas','berhasil','waktu_detik','klik','klik_target','meleset','error_isian','seq','catatan','jalur','waktu_catat'];
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   return [h.join(',')].concat(RESULTS.map(r=>[r.who,r.title,r.success?1:0,(r.ms/1000).toFixed(1),r.clicks,r.min,r.miss,r.err||0,r.seq,r.note,r.path.join('>'),r.at].map(q).join(','))).join('\n');}
 async function copy(text){try{await navigator.clipboard.writeText(text);toast2('Tersalin');}catch(e){$('resOut').value=text;$('resOut').select();toast2('Pilih teks lalu salin manual');}}
 function toast2(m){const o=$('resT');const old='Hasil pengujian';o.textContent=m;setTimeout(()=>o.textContent=old,1500);}
 $('btnResults').onclick=openRes;$('resClose').onclick=()=>$('mRes').classList.remove('show');
+$('resTsv').onclick=()=>{const t=tsv();$('resOut').value=t;copy(t);};
 $('resJson').onclick=()=>copy(JSON.stringify(RESULTS,null,1));$('resCsv').onclick=()=>{const t=csv();$('resOut').value=t;copy(t);};
 $('resClear').onclick=()=>{RESULTS=[];persist();renderTasks();renderSummary();openRes();};
 
