@@ -108,7 +108,7 @@ textarea.out{width:100%;height:120px;font:11px/1.4 ui-monospace,monospace;border
 <body>
 <div class="app">
   <aside class="col left" id="left">
-    <div class="brand"><div class="logo">S</div><div><h1>Scentara · prototype klikabel</h1><div class="sub">Uji kegunaan, 10 tugas · Iterasi 2</div></div></div>
+    <div class="brand"><div class="logo">S</div><div><h1>Scentara · prototype klikabel</h1><div class="sub">Uji kegunaan, 10 tugas · Iterasi 3</div></div></div>
     <p class="lead">Semua tombol di layar bisa diklik. Pilih satu tugas, baca skenarionya, lalu tekan Mulai. Waktu, klik, dan klik meleset dicatat otomatis.</p>
     <section><p class="eyebrow">Coba alur ini</p><div id="tasks"></div></section>
     <section class="demo"><p class="eyebrow">Demo</p>
@@ -168,12 +168,12 @@ s03|20,56,40,40,b,
 s04|20,56,40,40,b,;330,56,40,40,n,s05;20,893,350,56,n,s05
 s05|20,880,58,48,n,home;117,880,58,48,n,s15;215,880,58,48,n,s06;312,880,58,48,n,s09;20,121,350,44,n,s31;34,263,84,84,n,s02;72,372,76,20,n,s02;228,372,118,20,n,s04;34,431,84,84,n,s02;72,540,76,20,n,s02;228,540,118,20,n,s04;34,599,84,84,n,s02;72,708,76,20,n,s02;228,708,118,20,n,s04
 s06|90,596,210,48,n,s07;20,700,350,118,n,s13;20,880,58,48,n,home;117,880,58,48,n,s15;312,880,58,48,n,s09
-s07|20,56,40,40,b,;330,56,40,40,n,s08;20,484,352,52,n,s12;20,893,350,56,n,s08
+s07|20,56,40,40,b,;330,56,40,40,n,s08;20,552,352,52,n,s12;20,893,350,56,n,s08;20,148,170,56,s,D_kuliah;202,148,170,56,s,D_presentasi;20,216,170,56,s,D_organisasi;202,216,170,56,s,D_top;20,284,170,56,s,D_acara;202,284,170,56,s,D_lainnya
 s08|340,74,16,16,n,s06;90,704,210,48,n,s07;20,880,58,48,n,home;117,880,58,48,n,s15;215,880,58,48,n,s06;312,880,58,48,n,s09
 s09|326,54,48,44,n,s34;218,184,34,34,n,s33;20,358,109,96,n,s15;141,358,109,96,n,s15;261,358,109,96,n,s15;20,474,350,236,n,s30;224,491,133,26,n,s30;293,736,78,16,n,s21;20,770,351,76,n,s02;20,880,58,48,n,home;117,880,58,48,n,s15;215,880,58,48,n,s06;20,64,61,32,n,s16
-s10|20,700,350,56,n,s10b;0,776,390,20,n,s11b;325,62,46,20,n,s11
-s10b|20,700,350,56,n,s10c;0,776,390,20,n,s11b;325,62,46,20,n,s11
-s10c|20,700,350,56,n,s11;0,776,390,20,n,s11b
+s10|20,684,350,56,n,s10b;305,50,70,44,n,s11
+s10b|20,684,350,56,n,s10c;305,50,70,44,n,s11
+s10c|20,684,350,56,n,s11;20,756,350,52,n,s11b
 s11|20,56,40,40,b,;20,656,350,56,n,s23;20,732,352,20,n,s11b
 s11b|20,56,40,40,b,;20,426,350,56,n,home;0,620,390,20,n,s11;247,382,114,20,n,s26;20,544,350,52,n,home
 s12|20,56,40,40,b,;20,893,350,56,b,
@@ -195,7 +195,8 @@ s26|20,893,350,56,n,s11b;20,56,40,40,b,
 s27|20,841,350,56,n,home;20,913,350,48,n,home
 s28|20,893,350,56,n,s18
 s29|20,841,350,56,n,s17;20,913,350,48,n,home
-s30|20,893,350,56,b,;20,56,40,40,b,
+s30|20,893,350,56,b,;20,56,40,40,b,;215,148,85,47,s,D_woody
+s30w|20,893,350,56,b,;20,56,40,40,b,;215,148,90,47,s,D_top
 s31|20,878,58,48,n,home;117,878,58,48,n,s15;215,878,58,48,n,s06;312,878,58,48,n,s09;105,559,181,55,n,s05
 s32|20,246,350,56,n,s11b;20,318,350,48,c,
 s33|20,893,350,56,b,;20,56,40,40,b,
@@ -219,7 +220,7 @@ const FIELDS={
  s11b:[{id:'email',x:20,y:232,w:352,h:52,tx:66,ph:'nama@ui.ac.id',type:'email'},{id:'sandi',x:20,y:320,w:352,h:52,tx:66,ph:'Masukkan kata sandi',type:'password'}],
  s26:[{id:'email',x:20,y:472,w:352,h:52,tx:66,ph:'nama@ui.ac.id',type:'email'}],
  s33:[{id:'nama',x:20,y:320,w:352,h:52,tx:36,ph:'Nama',def:'Rachel'},{id:'email',x:20,y:424,w:352,h:52,tx:36,ph:'Email UI',def:'rachel@ui.ac.id',type:'email'}],
- s07:[{id:'jenis',x:20,y:285,w:352,h:50,tx:36,ph:'Nama kegiatan',def:'Olahraga sore'},{id:'lokasi',x:20,y:585,w:352,h:50,tx:66,ph:'Lokasi',def:'Lapangan Kampus'},{id:'catatan',x:20,y:685,w:352,h:127,tx:36,ph:'Catatan',def:'Outdoor sore hari',multi:1,max:100}],
+ s07:[{id:'jenis',x:20,y:353,w:352,h:50,tx:36,ph:'Nama kegiatan',def:'Olahraga sore'},{id:'lokasi',x:20,y:653,w:352,h:50,tx:66,ph:'Lokasi',def:'Lapangan Kampus'},{id:'catatan',x:20,y:753,w:352,h:111,tx:36,ph:'Catatan',def:'Outdoor sore hari',multi:1,max:100}],
  s04:[{id:'catatan',x:20,y:632,w:350,h:128,tx:36,ph:'Catatan',def:'Cocok untuk kampus / daily use',multi:1,max:200}],
  s05:[{id:'cari',x:20,y:121,w:350,h:44,tx:64,ph:'Cari parfum, brand, notes...',search:1}],
  s31:[{id:'cari',x:20,y:112,w:350,h:52,tx:64,ph:'Cari parfum, brand, notes...',def:'Vanilla Tahiti 200',search:1,right:44}]
@@ -238,17 +239,17 @@ const NET=new Set(['s04>s05','s07>s08','s17>s17b','s17b>s28','s11b>home','s11>s2
 /* ---------- Tugas dan benchmark ---------- */
 const TASKS=[
  {id:'t1',title:'Daftar dan personalisasi',start:'s10',scn:'Kamu baru mengunduh Scentara. Buat akun baru dengan datamu sendiri (kata sandi minimal 8 karakter), isi personalisasi, lalu sampai di Beranda.',goal:{reach:'home',req:['s11','s23','s24','s25']},min:11,sec:120},
- {id:'t2',title:'Masuk ke akun lama',start:'s10',scn:'Kamu sudah punya akun Scentara (email rachel@ui.ac.id, kata sandi bebas). Masuk sampai Beranda.',goal:{reach:'home',req:['s11b']},min:4,sec:40},
+ {id:'t2',title:'Masuk ke akun lama',start:'s10',scn:'Kamu sudah punya akun Scentara (email rachel@ui.ac.id, kata sandi bebas). Masuk sampai Beranda.',goal:{reach:'home',req:['s11b']},min:6,sec:45},
  {id:'t3',title:'Pulihkan kata sandi',start:'s11b',scn:'Kamu lupa kata sandi. Isi email rachel@ui.ac.id, minta tautan reset, lalu kembali ke halaman Masuk.',goal:{reach:'s11b',req:['s26']},min:3,sec:40},
  {id:'t4',title:'Lihat panduan semprot',start:'home',scn:'Kamu akan memakai parfum rekomendasi hari ini. Cari tahu berapa semprotan dan di titik mana.',goal:{reach:'s03'},min:2,sec:20},
  {id:'t5',title:'Cari tahu catatan aroma Peony',start:'home',scn:'Buka detail parfum hari ini, lalu cari tahu seperti apa aroma Peony.',goal:{overlay:'n_peony'},min:2,sec:20},
  {id:'t6',title:'Tambah parfum ke koleksi',start:'home',scn:'Kamu baru membeli parfum hari ini. Simpan ke koleksimu sebagai Decant 10 mL.',goal:{reach:'s05',req:['s04']},min:3,sec:35},
  {id:'t7',title:'Tambah kegiatan di Agenda',start:'home',scn:'Besok sore kamu ada olahraga. Tambahkan kegiatan itu ke Agenda.',goal:{reach:'s08'},min:3,sec:45},
  {id:'t8',title:'Berlangganan Scentara Pro',start:'home',scn:'Kamu ingin rotasi koleksi otomatis. Berlangganan Pro dengan QRIS sampai Pro aktif.',goal:{reach:'s18',req:['s28']},min:7,sec:70},
- {id:'t9',title:'Ubah preferensi aroma',start:'home',scn:'Kamu mulai suka aroma Woody. Ubah preferensi aromamu dan simpan.',goal:{reach:'s09',req:['s30']},min:3,sec:35},
+ {id:'t9',title:'Ubah preferensi aroma',start:'home',scn:'Kamu mulai suka aroma Woody. Tambahkan Woody ke preferensi aromamu, lalu simpan.',goal:{reach:'s09',req:['s30#woody']},min:4,sec:45},
  {id:'t10',title:'Keluar dari akun',start:'home',scn:'Kamu meminjamkan ponsel ke teman. Keluar dari akunmu.',goal:{reach:'s11b',req:['s32']},min:4,sec:30}
 ];
-const SEQ_KEY='scentara_ut_results_i2';
+const SEQ_KEY='scentara_ut_results_i3';
 
 /* ---------- State ---------- */
 const S={screen:'s10',state:'top',overlay:null,hist:[],offline:false,expire:false,hint:false,
@@ -256,8 +257,8 @@ const S={screen:'s10',state:'top',overlay:null,hist:[],offline:false,expire:fals
 let RESULTS=[];try{RESULTS=JSON.parse(localStorage.getItem(SEQ_KEY)||'[]')}catch(e){RESULTS=[]}
 function persist(){try{localStorage.setItem(SEQ_KEY,JSON.stringify(RESULTS))}catch(e){}}
 const $=id=>document.getElementById(id);
-const imgOf=()=>S.screen==='s02'?'img/s02_'+S.state+'.webp':'img/'+S.screen+'.webp';
-const hsKey=()=>S.screen==='s02'?'s02@'+S.state:S.screen;
+const imgOf=()=>S.screen==='s02'?'img/s02_'+S.state+'.webp':(S.screen==='s30'&&S.state==='woody')?'img/s30_woody.webp':(S.screen==='s07'&&S.state!=='top')?'img/s07_'+S.state+'.webp':'img/'+S.screen+'.webp';
+const hsKey=()=>S.screen==='s02'?'s02@'+S.state:(S.screen==='s30'&&S.state==='woody')?'s30w':S.screen;
 const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 
 /* ---------- Render ponsel ---------- */
@@ -333,7 +334,7 @@ function click(hit){if(S.task){S.clicks++;if(!hit)S.miss++;hud();}}
 function act(h){
   if(S.task&&!S.t0){return;}
   let hit=true;
-  if(h.t==='s'){click(true);S.state=h.d.replace('D_','');render();return;}
+  if(h.t==='s'){click(true);S.state=h.d.replace('D_','');if(S.task&&S.t0&&S.screen!=='s02'){const tk=S.screen+'#'+S.state;S.visited.add(tk);S.path.push(tk);}render();visit();return;}
   if(h.t==='c'){click(true);S.overlay=null;visit();render();return;}
   if(h.t==='b'){click(true);if(S.overlay){S.overlay=null;}else if(S.hist.length){const p=S.hist.pop();S.screen=p.s;S.state=p.st;}else{toast('Tidak ada layar sebelumnya');}visit();render();return;}
   const g=GUARD.find(g=>g.s===S.screen&&g.d===h.d&&(g.y==null||g.y===h.y)&&!S.overlay);
